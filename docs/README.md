@@ -151,7 +151,7 @@ Nuxt.js, TypeScript, Zod, GitHub Actions, Jira, Figma
 
 ----------
 
-### 2018/10-Present: Self-employed
+### 2018/01-2026/09: Self-employed
 
 Based in Japan and abroad, I have worked mainly as an engineer while also taking on web development, project management, event operations, instruction, writing, and other roles.
 
