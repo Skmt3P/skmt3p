@@ -1577,7 +1577,22 @@ summary {
     font-size: 9px;
   }
 
+  .site-header nav[aria-label='Main'],
+  .site-header nav[aria-label='メイン'] {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+  }
+
+  .site-header nav[aria-label='Main'] a,
+  .site-header nav[aria-label='メイン'] a {
+    flex: none;
+  }
+
   .site-header .languages {
+    flex: none;
     gap: 8px;
   }
 
