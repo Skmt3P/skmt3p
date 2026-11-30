@@ -1577,8 +1577,7 @@ summary {
     font-size: 9px;
   }
 
-  .site-header nav[aria-label='Main'],
-  .site-header nav[aria-label='メイン'] {
+  .site-header > nav:not(.languages) {
     flex: 1 1 auto;
     min-width: 0;
     overflow-x: auto;
@@ -1586,8 +1585,7 @@ summary {
     scrollbar-width: thin;
   }
 
-  .site-header nav[aria-label='Main'] a,
-  .site-header nav[aria-label='メイン'] a {
+  .site-header > nav:not(.languages) a {
     flex: none;
   }
 
