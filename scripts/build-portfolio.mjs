@@ -307,9 +307,9 @@ for (const [locale, t] of Object.entries(copy)) {
 
 <header class="site-header"><a class="identity" href="#top"><img class="identity-mark" src="${prefix}static/${ja ? 'identity-ja.svg' : 'identity.svg'}" width="34" height="34" alt="" /><span class="identity-name">skmt3p</span><span class="host">@portfolio</span></a><nav aria-label="${
     ja ? 'メイン' : 'Main'
-  }"><a href="#top">[ ~ ]</a><a href="#experience">[ experience ]</a><a href="#work">[ work ] <span>${
-    t.work
-  }</span></a><a href="#contact">${
+  }"><a href="#top">[ ~ ]</a><a href="#experience">[ experience ]</a><a href="https://omusb.app/" aria-label="${
+    ja ? '作品はomusb.appで見る' : 'View works on omusb.app'
+  }">[ omusb.app ↗ ]</a><a href="#contact">${
     t.contact
   } ↗</a><a href="#command-line" aria-label="${
     ja ? 'コマンド入力へ' : 'Command input'
@@ -320,7 +320,7 @@ for (const [locale, t] of Object.entries(copy)) {
   }>JA</a></nav></header>
 <div class="terminal-workspace"><aside class="file-tree" aria-label="${
     ja ? 'ファイル案内' : 'File explorer'
-  }"><p class="tree-title">~/portfolio</p><a href="#top"><span>├─</span> whoami</a><a href="#experience"><span>├─</span> experience</a><a href="#work"><span>├─</span> work/ <small>03</small></a><a class="tree-child" href="#Kakiba-title">│  ├─ kakiba</a><a class="tree-child" href="#Langle-title">│  ├─ langle</a><a class="tree-child" href="#Northlight-title">│  └─ northlight</a><a href="#contact"><span>└─</span> connect</a><div class="tree-note"><span>READ / EXPLORE</span><p>${
+  }"><p class="tree-title">~/portfolio</p><a href="#top"><span>├─</span> whoami</a><a href="#experience"><span>├─</span> experience</a><a href="https://omusb.app/"><span>├─</span> omusb.app ↗</a><a href="#contact"><span>└─</span> connect</a><div class="tree-note"><span>READ / EXPLORE</span><p>${
     ja
       ? '事業と人と技術を、<br />つなぐ仕事の記録。'
       : 'A record of connecting<br />business, people & code.'
@@ -450,7 +450,7 @@ for (const [locale, t] of Object.entries(copy)) {
   }</span></p><h2 id="contact-heading">${t.contactTitle}</h2><p>${
     t.contactText
   }</p><div class="contact-links">${contactLinks}</div></section></main></div>
-<div class="command-dock" id="command-line"><form id="terminal-command" hidden><label for="command-input">visitor@skmt3p:~ $</label><input id="command-input" name="command" autocomplete="off" spellcheck="false" maxlength="80" placeholder="help / work / about / contact" aria-describedby="command-help" /><button type="submit">${
+<div class="command-dock" id="command-line"><form id="terminal-command" hidden><label for="command-input">visitor@skmt3p:~ $</label><input id="command-input" name="command" autocomplete="off" spellcheck="false" maxlength="80" placeholder="help / omusb.app / about / contact" aria-describedby="command-help" /><button type="submit">${
     ja ? '実行' : 'Run'
   } <span aria-hidden="true">↵</span></button></form><p id="command-help">${
     ja
@@ -464,26 +464,15 @@ for (const [locale, t] of Object.entries(copy)) {
   } ↗</a><span>UTF-8 / ${locale.toUpperCase()} / portfolio</span></footer></div>
 <script src="${prefix}static/portfolio.js?v=${jsVersion}" defer></script></body></html>`
   const homeStart = html.indexOf('<section id="home"')
-  const workStart = html.indexOf('<section id="work"')
   const experienceStart = html.indexOf('<section id="experience"')
   const contactSectionStart = html.indexOf('<section id="contact"')
-  if (!(homeStart > 0 && homeStart < workStart && workStart < experienceStart && experienceStart < contactSectionStart)) {
+  if (!(homeStart > 0 && homeStart < experienceStart && experienceStart < contactSectionStart)) {
     throw new Error(`Portfolio section order changed: ${locale}`)
   }
-  const story = html
-    .slice(homeStart, workStart)
-    .replace('<section id="home" class="hero wrap" aria-labelledby="intro-heading">', '<div class="hero work-story" aria-labelledby="work-story-heading">')
-    .replace('<h1 id="intro-heading">', '<h3 id="work-story-heading">')
-    .replace('</h1>', '</h3>')
-    .replace(/<\/section>\s*$/, '</div>')
-  const work = html.slice(workStart, experienceStart)
-  if (!work.includes('<section id="trace"')) throw new Error(`Missing work trace: ${locale}`)
   const videoHero = `<section id="home" class="hero-video" aria-labelledby="intro-heading"><h1 id="intro-heading" class="visually-hidden">Ryu Sakamoto — ${ja ? '技術と事業をつなぐ' : 'Technology to delivery'}</h1><video id="intro-video" muted loop playsinline preload="metadata" poster="${desktopPoster}" data-desktop="${desktopVideo}" data-mobile="${mobileVideo}" data-desktop-poster="${desktopPoster}" data-mobile-poster="${mobilePoster}" aria-label="${ja ? 'Ryu Sakamotoの紹介動画' : 'Ryu Sakamoto introduction video'}" aria-describedby="intro-video-description"><source src="${mobileVideo}" media="(max-width:640px)" type="video/mp4" /><source src="${desktopVideo}" type="video/mp4" /></video><p id="intro-video-description" class="visually-hidden">${ja ? '無音の端末アニメーションで Ryu Sakamoto、技術と事業をつなぐ、TPM × FDE の順に表示します。' : 'Silent terminal animation introduces Ryu Sakamoto, then Technology to delivery, then TPM × FDE.'}</p><a class="career-signal" href="#topic4"><span class="career-signal-command" aria-hidden="true">$ cat career/2025-26.log</span><strong>${ja ? 'HIKKY · プロジェクトマネジメント部 部長' : 'HIKKY · Head of Project Management'}</strong><span>${ja ? '2025.10–2026.09 · 職務経歴を読む ↗' : '2025.10–2026.09 · Read the career record ↗'}</span></a><div class="video-error" role="status" hidden><p>${ja ? '紹介動画を読み込めませんでした' : 'The introduction video could not be loaded'}</p><button type="button" id="retry-video">${ja ? '動画を再読み込み' : 'Retry video'}</button><a href="#experience">${ja ? '職務経歴を読む' : 'Read the résumé'} ↓</a></div><a class="career-cue" href="#experience">${ja ? '職務経歴を読む' : 'Read the résumé'} ↓</a></section>\n`
   html = html.slice(0, homeStart)
     + videoHero
-    + html.slice(experienceStart, contactSectionStart)
-    + work.replace('<section id="trace"', `${story}<section id="trace"`)
-    + html.slice(contactSectionStart)
+    + html.slice(experienceStart)
   await writeFile(`${dir}index.html`, html)
   if (!ja) {
     const notFound = html

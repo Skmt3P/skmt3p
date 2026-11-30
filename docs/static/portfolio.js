@@ -157,9 +157,6 @@ if (commandForm) {
       .replace(/^\.\//, '')
       .replace(/^(cat|cd|open) /, '')
     const destinations = {
-      work: 'work',
-      trace: 'trace',
-      'trace --from=question --to=product': 'trace',
       about: 'experience',
       experience: 'experience',
       contact: 'contact',
@@ -170,15 +167,18 @@ if (commandForm) {
     }
     if (command) commandHistory.push(command)
     historyIndex = commandHistory.length
-    if (command === 'pwd') {
+    if (command === 'work' || command === 'works' || command === 'omusb.app') {
+      commandResult.textContent = '$ open https://omusb.app/'
+      window.location.assign('https://omusb.app/')
+    } else if (command === 'pwd') {
       commandResult.textContent =
         '/portfolio/' + (currentPath === '~' ? '' : currentPath)
     } else if (command === 'ls') {
-      commandResult.textContent = 'whoami / work / experience / connect'
+      commandResult.textContent = 'whoami / experience / omusb.app / connect'
     } else if (command === 'help') {
       commandResult.textContent = japanese
-        ? 'work: 作品 / trace: 判断記録 / about: 経歴 / contact: 連絡先 / home: 最初へ / ls: 一覧 / pwd: 現在地 / clear: 消去 / ↑↓: 入力履歴'
-        : 'work: products / trace: decisions / about: experience / contact: links / home: top / ls: list / pwd: location / clear: clear output / ↑↓: history'
+        ? 'work / omusb.app: 作品サイトへ / about: 経歴 / contact: 連絡先 / home: 最初へ / ls: 一覧 / pwd: 現在地 / clear: 消去 / ↑↓: 入力履歴'
+        : 'work / omusb.app: open the works site / about: experience / contact: links / home: top / ls: list / pwd: location / clear output / ↑↓: history'
     } else if (command === 'clear') {
       commandResult.textContent = ''
     } else if (Object.hasOwn(destinations, command)) {
@@ -388,7 +388,7 @@ function syncCurrentSection() {
     (document.querySelector('.site-header')?.getBoundingClientRect().bottom ||
       0) + 24
   const sections = [
-    ...document.querySelectorAll('#home,#work,#experience,#contact'),
+    ...document.querySelectorAll('#home,#experience,#contact'),
   ]
   // The last anchor cannot reach the reading line once scrolling hits the
   // document end. Select the visible final section instead of its predecessor.
